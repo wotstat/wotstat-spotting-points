@@ -8,7 +8,7 @@ from Math import Matrix, MatrixProduct
 from realm import CURRENT_REALM
 from frameworks.wulf import WindowLayer
 from gui.Scaleform.daapi.settings.views import VIEW_ALIAS as GAME_VIEW_ALIAS
-from gui.Scaleform.framework import ScopeTemplates, ViewSettings, g_entitiesFactories
+from gui.Scaleform.framework import ScopeTemplates, ViewSettings
 from gui.Scaleform.framework.entities.View import View, ViewKey
 from gui.Scaleform.framework.managers.loaders import SFViewLoadParams
 from helpers import dependency
@@ -20,6 +20,7 @@ from .marker_logic import buildOverlayData, isOverlaySceneActive
 from .side_layout import SideLayoutSolver
 from .layout_solver import CalloutLayoutSolver
 from .callout_transition import CalloutTransitions
+from .utils import getEntitiesFactories
 
 VIEW_ALIAS = 'wotstatSpottingPointsMarkerOverlay'
 VIEW_SWF = 'wotstatSpottingPointsMarkers.swf'
@@ -135,7 +136,7 @@ def registerMarkerView():
   if _registered:
     return
 
-  g_entitiesFactories.addSettings(ViewSettings(
+  getEntitiesFactories().addSettings(ViewSettings(
     VIEW_ALIAS, MarkerOverlayView, VIEW_SWF, VIEW_LAYER, None,
     ScopeTemplates.DEFAULT_SCOPE))
   _registered = True
@@ -152,7 +153,7 @@ def unregisterMarkerView():
   _loading = False
 
   if _registered:
-    g_entitiesFactories.removeSettings(VIEW_ALIAS)
+    getEntitiesFactories().removeSettings(VIEW_ALIAS)
     _registered = False
 
 

@@ -3,7 +3,7 @@ import BigWorld
 import Keys
 
 from frameworks.wulf import WindowLayer
-from gui.Scaleform.framework import ScopeTemplates, ViewSettings, g_entitiesFactories
+from gui.Scaleform.framework import ScopeTemplates, ViewSettings
 from gui.Scaleform.framework.entities.View import ViewKey
 from gui.Scaleform.framework.entities.abstract.AbstractWindowView import AbstractWindowView
 from gui.Scaleform.framework.managers.loaders import SFViewLoadParams
@@ -11,6 +11,7 @@ from helpers import dependency
 from skeletons.gui.app_loader import IAppLoader
 
 from .localization import getSettingsLabels
+from .utils import getEntitiesFactories
 
 VIEW_ALIAS = 'wotstatSpottingPointsSettings'
 VIEW_SWF = 'wotstatSpottingPointsSettings.swf'
@@ -32,7 +33,7 @@ def registerSettingsView():
   if _registered:
     return
 
-  g_entitiesFactories.addSettings(ViewSettings(
+  getEntitiesFactories().addSettings(ViewSettings(
     VIEW_ALIAS, SettingsWindow, VIEW_SWF, WindowLayer.WINDOW, None,
     ScopeTemplates.DEFAULT_SCOPE, isModal=False, canDrag=True,
     canClose=True, isCentered=True))
@@ -51,7 +52,7 @@ def unregisterSettingsView():
   _showDebugOption = False
 
   if _registered:
-    g_entitiesFactories.removeSettings(VIEW_ALIAS)
+    getEntitiesFactories().removeSettings(VIEW_ALIAS)
     _registered = False
 
 
