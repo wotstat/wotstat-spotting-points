@@ -49,6 +49,9 @@ class SpottingPointsController(object):
 
     if name == 'allowTurretRotation':
       self._turretControl.setEnabled(self.options.allowTurretRotation)
+
+      if not self.options.allowTurretRotation:
+        self._turretControl.resetAngles()
     elif name == 'showUiPoints':
       if self.options.showUiPoints:
         self._nextMarkerUpdate = 0.0

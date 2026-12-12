@@ -15,7 +15,7 @@ from vehicle_systems.tankStructure import (
   TankNodeNames, TankPartIndexes, TankPartNames)
 
 from .rotation_math import (
-  canStartPartDrag, findRotatingPartHit, getDragAxes, nextAngles)
+  canStartPartDrag, clamp, findRotatingPartHit, getDragAxes, nextAngles)
 from .camera_control import disableCameraRotation, restoreCameraMovement
 
 try:
@@ -79,6 +79,32 @@ class TurretMouseControl(object):
       self._moveListenerAdded = False
 
     self._restoreCameraMovement()
+
+  def resetAngles(self):
+    self._angles.reset()
+
+    if not self._hangar.spaceInited:
+      return
+
+    vehicle = self._getDisplayVehicle()
+
+    if not self._isReady(vehicle):
+      return
+
+    appearance = vehicle.appearance
+    gun = vehicle.typeDescriptor.gun
+
+    if gun.staticTurretYaw is None:
+      yaw = appearance._getTurretYaw()
+      if gun.turretYawLimits is not None:
+        yaw = clamp(yaw, gun.turretYawLimits)
+
+      appearance.turretRotator.stop()
+      appearance.turretRotator.start(yaw, 0.0)
+
+    if gun.staticPitch is None:
+      pitch = clamp(appearance._getGunPitch(), gun.pitchLimits[b'absolute'])
+      self._setGunPitch(appearance, pitch)
 
   def destroy(self):
     self.setEnabled(False)
